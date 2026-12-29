@@ -1,0 +1,21 @@
+# Swift Package Manager & Xcode
+.build/
+.swiftpm/
+Package.resolved
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+DerivedData/
+
+# Build output bundles
+build/
+
+# Temporary media render artifacts
+marketing/previews/
+marketing/demo_audio.wav
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
