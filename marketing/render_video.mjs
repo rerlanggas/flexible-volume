@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const HTML_PATH = path.join(__dirname, "demo_scene.html");
 const AUDIO_PATH = path.join(__dirname, "demo_audio.wav");
-const OUTPUT_MP4 = path.join(__dirname, "Flexible_Volume_LinkedIn_Demo.mp4");
+const OUTPUT_MP4 = path.join(__dirname, "Flexible_Volume_Demo.mp4");
 const PREVIEW_DIR = path.join(__dirname, "previews");
 
 const WIDTH = 1920;
