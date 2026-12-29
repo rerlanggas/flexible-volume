@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1" />
+<title>Flexible Volume — LinkedIn Product Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #070b14;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #f8fafc;
+    user-select: none;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 700px at 20% 18%, rgba(56, 130, 246, 0.28), transparent 65%),
+      radial-gradient(1000px 700px at 84% 78%, rgba(16, 185, 129, 0.20), transparent 60%),
+      radial-gradient(900px 600px at 78% 15%, rgba(139, 92, 246, 0.22), transparent 60%),
+      linear-gradient(145deg, #060913 0%, #0b1326 48%, #0a1020 100%);
+  }
+
+  /* Subtle ambient grid */
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 35%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* macOS Top Menu Bar */
+  #menubar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(28px);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 40;
+  }
+  .mb-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: rgba(255,255,255,0.88);
+  }
+  .mb-left .apple { font-size: 17px; }
+  .mb-left .app-bold { font-weight: 700; color: #fff; }
+  .mb-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: rgba(255,255,255,0.9);
+  }
+  #mb-fv-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 26px;
+    border-radius: 6px;
+    transition: background 0.1s;
+  }
+  #mb-fv-icon.active {
+    background: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.55);
+  }
+  #mb-fv-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: #34d399;
+    opacity: 0;
+  }
+
+  /* Scene 1: Intro Hook */
+  #intro-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .intro-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    color: #93c5fd;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 26px;
+  }
+  .intro-title {
+    font-size: 74px;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-align: center;
+    max-width: 1380px;
+    background: linear-gradient(180deg, #ffffff 10%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .intro-sub {
+    margin-top: 22px;
+    font-size: 28px;
+    color: rgba(203, 213, 225, 0.85);
+    font-weight: 450;
+    text-align: center;
+  }
+  .intro-problem-cards {
+    margin-top: 52px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .mini-app-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .mini-app-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .mini-app-meta { text-align: left; }
+  .mini-app-name { font-size: 18px; font-weight: 650; color: #fff; }
+  .mini-app-desc { font-size: 14px; color: #94a3b8; margin-top: 2px; }
+  .hud-single {
+    margin-top: 38px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 26px;
+    border-radius: 16px;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    color: #fca5a5;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  /* Main Interactive Workspace (Scenes 2-5) */
+  #workspace-layer {
+    position: absolute;
+    inset: 40px 0 0 0;
+    opacity: 0;
+    z-index: 20;
+  }
+
+  /* Left Side: Step Callout + Live Audio Output Monitors */
+  #left-column {
+    position: absolute;
+    left: 88px;
+    top: 76px;
+    width: 820px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  #callout-card {
+    padding: 28px 32px;
+    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.66);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(28px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    color: #93c5fd;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  #callout-title {
+    font-size: 42px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    color: #fff;
+  }
+  #callout-desc {
+    margin-top: 10px;
+    font-size: 20px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  /* Live Audio Monitor Panel */
+  #monitor-panel {
+    padding: 26px 28px;
+    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.60);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.40);
+  }
+  .monitor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .monitor-heading {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  .monitor-live {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #34d399;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+  }
+
+  .stream-row {
+    display: grid;
+    grid-template-columns: 245px 1fr 86px;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 12px;
+  }
+  .stream-row:last-child { margin-bottom: 0; }
+  .stream-row.highlighted {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(96, 165, 250, 0.42);
+  }
+  .stream-row.boosted {
+    background: rgba(249, 115, 22, 0.12);
+    border-color: rgba(251, 146, 60, 0.45);
+  }
+
+  .stream-info { display: flex; align-items: center; gap: 12px; }
+  .stream-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stream-name { font-size: 16px; font-weight: 650; color: #f8fafc; }
+  .stream-sub { font-size: 12.5px; color: #94a3b8; margin-top: 2px; }
+
+  .wave-bars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 44px;
+  }
+  .wave-bar {
+    flex: 1;
+    border-radius: 99px;
+    min-height: 4px;
+  }
+  .stream-db {
+    text-align: right;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Right Side: Faithful Flexible Volume macOS Popover */
+  #popover-anchor {
+    position: absolute;
+    right: 96px;
+    top: 18px;
+    width: 720px;
+    transform-origin: top right;
+  }
+  #popover-caret {
+    position: absolute;
+    top: -10px;
+    right: 116px;
+    width: 22px;
+    height: 22px;
+    background: rgba(24, 31, 46, 0.92);
+    border-top: 1px solid rgba(255,255,255,0.16);
+    border-left: 1px solid rgba(255,255,255,0.16);
+    transform: rotate(45deg);
+    z-index: 1;
+  }
+  #popover {
+    position: relative;
+    z-index: 2;
+    width: 720px;
+    border-radius: 22px;
+    background: rgba(22, 28, 42, 0.88);
+    backdrop-filter: blur(42px);
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow:
+      0 35px 95px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(255,255,255,0.05) inset;
+    overflow: hidden;
+  }
+
+  .fv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+  .fv-header-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .fv-title { font-size: 20px; font-weight: 700; color: #fff; }
+  .pill-green {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(52, 211, 153, 0.16);
+    color: #34d399;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .pill-blue {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(59, 130, 246, 0.18);
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .fv-header-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #94a3b8;
+  }
+
+  .fv-body {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Master Card */
+  .fv-master {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .fv-master-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fv-output-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .fv-device-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 14px;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .fv-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fv-section-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+  }
+  #fv-exit-focus {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: #60a5fa;
+    opacity: 0;
+  }
+
+  /* App Row Card */
+  .fv-app-card {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .fv-app-card.focused {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(96, 165, 250, 0.45);
+  }
+  .fv-app-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .fv-app-icon-wrap {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .fv-playing-dot {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 99px;
+    background: #22c55e;
+    border: 2px solid #192030;
+  }
+  .fv-app-name {
+    font-size: 18px;
+    font-weight: 650;
+    color: #fff;
+  }
+  .fv-sub-route {
+    font-size: 12.5px;
+    color: #60a5fa;
+    font-weight: 600;
+    margin-top: 1px;
+  }
+  .fv-tag-tabs {
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(59, 130, 246, 0.18);
+    color: #60a5fa;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .fv-tag-focus {
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .fv-tag-boost {
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: rgba(249, 115, 22, 0.24);
+    color: #fb923c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .fv-spacer { flex: 1; }
+  .fv-action-btn {
+    width: 34px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.065);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+  }
+  .fv-action-btn.active {
+    background: #3b82f6;
+    color: #fff;
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.55);
+  }
+  .fv-action-btn.routed {
+    background: rgba(59, 130, 246, 0.22);
+    color: #60a5fa;
+  }
+
+  /* Nested Browser Tab Card */
+  .fv-tabs-list {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 2px;
+  }
+  .fv-tab-card {
+    padding: 11px 14px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.032);
+    border: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .fv-tab-card.focused {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(96, 165, 250, 0.5);
+  }
+  .fv-tab-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fv-tab-icon {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .fv-tab-title { font-size: 16px; font-weight: 600; color: #f8fafc; }
+  .fv-tab-domain { font-size: 12.5px; color: #94a3b8; }
+
+  /* Slider Row */
+  .fv-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .fv-mute-icon {
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cbd5e1;
+  }
+  .fv-track {
+    position: relative;
+    flex: 1;
+    height: 26px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: visible;
+  }
+  .fv-meter {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 99px;
+    background: rgba(52, 211, 153, 0.24);
+  }
+  .fv-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+  }
+  .fv-fill.boost {
+    background: linear-gradient(90deg, #ea580c, #f97316);
+  }
+  .fv-unity-tick {
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: rgba(255,255,255,0.42);
+    transform: translateX(-1px);
+  }
+  .fv-thumb {
+    position: absolute;
+    top: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    transform: translateX(-50%);
+  }
+  .fv-pct {
+    width: 62px;
+    text-align: right;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  .fv-pct.boost { color: #fb923c; }
+  .fv-pct.changed { color: #ffffff; }
+
+  .fv-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 22px;
+    border-top: 1px solid rgba(255,255,255,0.09);
+    font-size: 14px;
+    color: #94a3b8;
+  }
+
+  /* Routing Toast inside Popover */
+  #route-menu {
+    position: absolute;
+    right: 26px;
+    top: 224px;
+    width: 245px;
+    padding: 8px;
+    border-radius: 13px;
+    background: rgba(18, 24, 38, 0.96);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 20px 55px rgba(0,0,0,0.65);
+    z-index: 25;
+    opacity: 0;
+    transform: scale(0.92);
+    transform-origin: top right;
+  }
+  .rm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 550;
+    color: #e2e8f0;
+  }
+  .rm-item.selected {
+    background: #3b82f6;
+    color: #fff;
+  }
+  .rm-div {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 5px 4px;
+  }
+
+  /* Scene 6: Outro Layer */
+  #outro-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 35;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .outro-icon {
+    width: 156px;
+    height: 156px;
+    border-radius: 36px;
+    background: linear-gradient(145deg, #16203d 0%, #244894 55%, #388feb 100%);
+    border: 2px solid rgba(255,255,255,0.22);
+    box-shadow: 0 32px 80px rgba(37, 99, 235, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+  .oi-col {
+    position: relative;
+    width: 14px;
+    height: 92px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.2);
+  }
+  .oi-fill {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    border-radius: 99px;
+  }
+  .oi-knob {
+    position: absolute;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    border-radius: 99px;
+    background: #fff;
+    transform: translate(-50%, 50%);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  }
+  .outro-title {
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: #fff;
+  }
+  .outro-sub {
+    margin-top: 14px;
+    font-size: 26px;
+    color: #cbd5e1;
+  }
+  .outro-pills {
+    margin-top: 38px;
+    display: flex;
+    gap: 14px;
+  }
+  .outro-pill {
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    font-size: 17px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  /* Custom macOS Cursor + Click Ripple */
+  #cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
+  }
+  #click-ripple {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 99px;
+    border: 3px solid rgba(96, 165, 250, 0.9);
+    background: rgba(59, 130, 246, 0.25);
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    z-index: 55;
+    pointer-events: none;
+  }
+
+  /* Bottom Progress Bar */
+  #progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #34d399);
+    z-index: 70;
+    width: 0%;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid-overlay"></div>
+
+  <!-- macOS Menu Bar -->
+  <div id="menubar">
+    <div class="mb-left">
+      <span class="apple"></span>
+      <span class="app-bold">Google Chrome</span>
+      <span>File</span>
+      <span>Edit</span>
+      <span>View</span>
+      <span>Tab</span>
+      <span>Window</span>
+    </div>
+    <div class="mb-right">
+      <div id="mb-fv-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/>
+          <line x1="4" y1="12" x2="20" y2="12"/><circle cx="16" cy="12" r="2.2" fill="currentColor"/>
+          <line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2.2" fill="currentColor"/>
+        </svg>
+        <div id="mb-fv-dot"></div>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+      <span>100%</span>
+      <span>Tue 2:45 PM</span>
+    </div>
+  </div>
+
+  <!-- SCENE 1: INTRO -->
+  <div id="intro-layer">
+    <div class="intro-pill">Built Native for macOS · Zero Virtual Audio Drivers</div>
+    <div class="intro-title">On a Google Meet call while<br/>YouTube &amp; Spotify are playing?</div>
+    <div class="intro-sub">macOS only gives you one master volume slider for everything.</div>
+
+    <div class="intro-problem-cards">
+      <div class="mini-app-pill">
+        <div class="mini-app-icon" style="background: rgba(34,197,94,0.2); color:#4ade80;">📹</div>
+        <div class="mini-app-meta">
+          <div class="mini-app-name">Google Meet</div>
+          <div class="mini-app-desc">Chrome Tab 1 · Too quiet</div>
+        </div>
+      </div>
+      <div class="mini-app-pill">
+        <div class="mini-app-icon" style="background: rgba(239,68,68,0.2); color:#f87171;">▶</div>
+        <div class="mini-app-meta">
+          <div class="mini-app-name">YouTube</div>
+          <div class="mini-app-desc">Chrome Tab 2 · Too loud</div>
+        </div>
+      </div>
+      <div class="mini-app-pill">
+        <div class="mini-app-icon" style="background: rgba(16,185,129,0.2); color:#34d399;">♫</div>
+        <div class="mini-app-meta">
+          <div class="mini-app-name">Spotify</div>
+          <div class="mini-app-desc">Desktop App · Competing</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-single" id="intro-hud">
+      <span>Meet something better →</span>
+      <span style="color:#fff;">Flexible Volume</span>
+    </div>
+  </div>
+
+  <!-- SCENES 2-5: INTERACTIVE DEMO WORKSPACE -->
+  <div id="workspace-layer">
+    <div id="left-column">
+      <div id="callout-card">
+        <div class="step-badge" id="step-badge">STEP 1 · MENU BAR</div>
+        <div id="callout-title">Every app &amp; tab, detected live.</div>
+        <div id="callout-desc">Open Flexible Volume from the menu bar to see every audio app and individual Chrome tab automatically.</div>
+      </div>
+
+      <div id="monitor-panel">
+        <div class="monitor-header">
+          <span class="monitor-heading">Real-Time Audio Output Level</span>
+          <span class="monitor-live"><span class="live-dot"></span> LIVE DSP MONITOR</span>
+        </div>
+
+        <div class="stream-row" id="mon-meet">
+          <div class="stream-info">
+            <div class="stream-badge" style="background: rgba(34,197,94,0.18); color:#4ade80;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5l4 4v-11l-4 4Z"/></svg>
+            </div>
+            <div>
+              <div class="stream-name">Google Meet</div>
+              <div class="stream-sub" id="mon-meet-sub">Chrome Tab · MacBook Speakers</div>
+            </div>
+          </div>
+          <div class="wave-bars" id="wave-meet"></div>
+          <div class="stream-db" id="mon-meet-pct" style="color:#4ade80;">100%</div>
+        </div>
+
+        <div class="stream-row" id="mon-yt">
+          <div class="stream-info">
+            <div class="stream-badge" style="background: rgba(239,68,68,0.18); color:#f87171;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.2 5 12 5 12 5h0s-4.2 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.1 6.8.2 6.8.2s4.2 0 7-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8ZM10 14.7V9.3l5.2 2.7-5.2 2.7Z"/></svg>
+            </div>
+            <div>
+              <div class="stream-name">YouTube</div>
+              <div class="stream-sub">Chrome Tab · Lofi Hip Hop</div>
+            </div>
+          </div>
+          <div class="wave-bars" id="wave-yt"></div>
+          <div class="stream-db" id="mon-yt-pct" style="color:#f87171;">100%</div>
+        </div>
+
+        <div class="stream-row" id="mon-spotify">
+          <div class="stream-info">
+            <div class="stream-badge" style="background: rgba(16,185,129,0.18); color:#34d399;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.8.8 0 0 1-1.1.3c-3-1.8-6.7-2.2-11.1-1.2a.8.8 0 1 1-.3-1.5c4.8-1.1 9-.6 12.3 1.4.3.2.4.7.2 1Zm1.2-2.7a1 1 0 0 1-1.4.3c-3.4-2.1-8.6-2.7-12.6-1.5a1 1 0 1 1-.6-1.9c4.6-1.4 10.3-.7 14.3 1.7.4.3.6.9.3 1.4Zm.1-2.8C13.8 8.5 7 8.2 3.1 9.4a1.2 1.2 0 1 1-.7-2.3c4.5-1.4 12-1.1 16.7 1.7a1.2 1.2 0 0 1-1.2 2.1Z"/></svg>
+            </div>
+            <div>
+              <div class="stream-name">Spotify</div>
+              <div class="stream-sub">macOS App · Core Audio Tap</div>
+            </div>
+          </div>
+          <div class="wave-bars" id="wave-spotify"></div>
+          <div class="stream-db" id="mon-spotify-pct" style="color:#34d399;">100%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faithful Flexible Volume macOS Popover -->
+    <div id="popover-anchor">
+      <div id="popover-caret"></div>
+      <div id="popover">
+        <div class="fv-header">
+          <div class="fv-header-left">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round">
+              <line x1="6" y1="4" x2="6" y2="20"/><circle cx="6" cy="9" r="2.2" fill="#60a5fa"/>
+              <line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="15" r="2.2" fill="#60a5fa"/>
+              <line x1="18" y1="4" x2="18" y2="20"/><circle cx="18" cy="7" r="2.2" fill="#60a5fa"/>
+            </svg>
+            <span class="fv-title">Flexible Volume</span>
+            <span class="pill-green">2 playing</span>
+            <span class="pill-blue">2 tabs</span>
+          </div>
+          <div class="fv-header-icons">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+          </div>
+        </div>
+
+        <div class="fv-body">
+          <!-- Master Output -->
+          <div class="fv-master">
+            <div class="fv-master-top">
+              <div class="fv-output-label">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                <span>Output</span>
+              </div>
+              <div class="fv-device-picker">
+                <span>MacBook Pro Speakers</span>
+                <span style="opacity:0.55; font-size:11px;">▾</span>
+              </div>
+            </div>
+            <div class="fv-slider-row">
+              <div class="fv-mute-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+              </div>
+              <div class="fv-track">
+                <div class="fv-fill" style="width: 78%;"></div>
+                <div class="fv-thumb" style="left: 78%;"></div>
+              </div>
+              <div class="fv-pct">78%</div>
+            </div>
+          </div>
+
+          <!-- Active Apps Header -->
+          <div class="fv-section-header">
+            <span class="fv-section-label">ACTIVE AUDIO APPS</span>
+            <span id="fv-exit-focus">↩ Exit Focus</span>
+          </div>
+
+          <!-- Google Chrome + Nested Tabs -->
+          <div class="fv-app-card" id="card-chrome">
+            <div class="fv-app-top">
+              <div class="fv-app-icon-wrap" style="background: linear-gradient(135deg, #2563eb, #10b981, #f59e0b);">
+                <div style="width:16px; height:16px; border-radius:99px; background:#fff; display:flex; align-items:center; justify-content:center;">
+                  <div style="width:10px; height:10px; border-radius:99px; background:#3b82f6;"></div>
+                </div>
+                <div class="fv-playing-dot"></div>
+              </div>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="fv-app-name">Google Chrome</span>
+                  <span class="fv-tag-tabs">2 tabs ▾</span>
+                </div>
+                <div class="fv-sub-route" id="chrome-route-label" style="display:none;">↳ AirPods Pro</div>
+              </div>
+              <div class="fv-spacer"></div>
+              <div class="fv-action-btn" id="btn-chrome-focus">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6"/><path d="M4.6 9a8 8 0 0 0 0 6"/></svg>
+              </div>
+              <div class="fv-action-btn" id="btn-chrome-route">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
+              </div>
+            </div>
+
+            <div class="fv-slider-row">
+              <div class="fv-mute-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+              </div>
+              <div class="fv-track" id="track-chrome">
+                <div class="fv-meter" id="meter-chrome" style="width: 45%;"></div>
+                <div class="fv-fill" id="fill-chrome" style="width: 50%;"></div>
+                <div class="fv-unity-tick"></div>
+                <div class="fv-thumb" id="thumb-chrome" style="left: 50%;"></div>
+              </div>
+              <div class="fv-pct" id="pct-chrome">100%</div>
+            </div>
+
+            <!-- Nested Tabs -->
+            <div class="fv-tabs-list">
+              <!-- Tab 1: Google Meet -->
+              <div class="fv-tab-card" id="card-meet">
+                <div class="fv-tab-top">
+                  <div class="fv-tab-icon" style="background: rgba(34,197,94,0.16); color:#4ade80;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5l4 4v-11l-4 4Z"/></svg>
+                    <div class="fv-playing-dot" style="width:9px; height:9px;"></div>
+                  </div>
+                  <div>
+                    <div style="display:flex; align-items:center; gap:7px;">
+                      <span class="fv-tab-title">Meet – Product Sync</span>
+                      <span class="fv-tag-focus" id="tag-meet-focus" style="display:none;">FOCUS</span>
+                      <span class="fv-tag-boost" id="tag-meet-boost" style="display:none;">BOOST</span>
+                    </div>
+                    <div class="fv-tab-domain">meet.google.com</div>
+                  </div>
+                  <div class="fv-spacer"></div>
+                  <div class="fv-action-btn" id="btn-meet-focus" style="width:31px; height:27px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6"/><path d="M4.6 9a8 8 0 0 0 0 6"/></svg>
+                  </div>
+                </div>
+                <div class="fv-slider-row">
+                  <div class="fv-mute-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+                  </div>
+                  <div class="fv-track" id="track-meet">
+                    <div class="fv-fill" id="fill-meet" style="width: 50%;"></div>
+                    <div class="fv-unity-tick"></div>
+                    <div class="fv-thumb" id="thumb-meet" style="left: 50%;"></div>
+                  </div>
+                  <div class="fv-pct" id="pct-meet">100%</div>
+                </div>
+              </div>
+
+              <!-- Tab 2: YouTube -->
+              <div class="fv-tab-card" id="card-yt">
+                <div class="fv-tab-top">
+                  <div class="fv-tab-icon" style="background: rgba(239,68,68,0.16); color:#f87171;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 15V9l6 3-6 3Z"/></svg>
+                    <div class="fv-playing-dot" style="width:9px; height:9px;"></div>
+                  </div>
+                  <div>
+                    <div class="fv-tab-title">Lofi Beats Radio – YouTube</div>
+                    <div class="fv-tab-domain">youtube.com</div>
+                  </div>
+                  <div class="fv-spacer"></div>
+                  <div class="fv-action-btn" style="width:31px; height:27px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6"/><path d="M4.6 9a8 8 0 0 0 0 6"/></svg>
+                  </div>
+                </div>
+                <div class="fv-slider-row">
+                  <div class="fv-mute-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+                  </div>
+                  <div class="fv-track" id="track-yt">
+                    <div class="fv-fill" id="fill-yt" style="width: 50%;"></div>
+                    <div class="fv-unity-tick"></div>
+                    <div class="fv-thumb" id="thumb-yt" style="left: 50%;"></div>
+                  </div>
+                  <div class="fv-pct" id="pct-yt">100%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spotify Native App -->
+          <div class="fv-app-card" id="card-spotify">
+            <div class="fv-app-top">
+              <div class="fv-app-icon-wrap" style="background: #1db954; color:#06120a;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.8.8 0 0 1-1.1.3c-3-1.8-6.7-2.2-11.1-1.2a.8.8 0 1 1-.3-1.5c4.8-1.1 9-.6 12.3 1.4.3.2.4.7.2 1Zm1.2-2.7a1 1 0 0 1-1.4.3c-3.4-2.1-8.6-2.7-12.6-1.5a1 1 0 1 1-.6-1.9c4.6-1.4 10.3-.7 14.3 1.7.4.3.6.9.3 1.4Zm.1-2.8C13.8 8.5 7 8.2 3.1 9.4a1.2 1.2 0 1 1-.7-2.3c4.5-1.4 12-1.1 16.7 1.7a1.2 1.2 0 0 1-1.2 2.1Z"/></svg>
+                <div class="fv-playing-dot"></div>
+              </div>
+              <div>
+                <span class="fv-app-name">Spotify</span>
+              </div>
+              <div class="fv-spacer"></div>
+              <div class="fv-action-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a8 8 0 0 0 0-6"/><path d="M4.6 9a8 8 0 0 0 0 6"/></svg>
+              </div>
+              <div class="fv-action-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg>
+              </div>
+            </div>
+
+            <div class="fv-slider-row">
+              <div class="fv-mute-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+              </div>
+              <div class="fv-track" id="track-spotify">
+                <div class="fv-meter" id="meter-spotify" style="width: 38%;"></div>
+                <div class="fv-fill" id="fill-spotify" style="width: 50%;"></div>
+                <div class="fv-unity-tick"></div>
+                <div class="fv-thumb" id="thumb-spotify" style="left: 50%;"></div>
+              </div>
+              <div class="fv-pct" id="pct-spotify">100%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-App Output Device Routing Menu Overlay -->
+        <div id="route-menu">
+          <div class="rm-item"><span>System Default</span><span></span></div>
+          <div class="rm-div"></div>
+          <div class="rm-item"><span>💻 MacBook Pro Speakers</span><span></span></div>
+          <div class="rm-item selected"><span>🎧 AirPods Pro</span><span>✓</span></div>
+        </div>
+
+        <div class="fv-footer">
+          <span style="color:#e2e8f0; font-weight:600;">↺ Reset All</span>
+          <span style="font-size:12.5px; opacity:0.75;">0–200% • Double-click slider = 100%</span>
+          <span>Quit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: OUTRO -->
+  <div id="outro-layer">
+    <div class="outro-icon">
+      <div class="oi-col">
+        <div class="oi-fill" style="height:72%; background:#59eb9f;"></div>
+        <div class="oi-knob" style="bottom:72%;"></div>
+      </div>
+      <div class="oi-col">
+        <div class="oi-fill" style="height:42%; background:#73c2ff;"></div>
+        <div class="oi-knob" style="bottom:42%;"></div>
+      </div>
+      <div class="oi-col">
+        <div class="oi-fill" style="height:86%; background:#ffad47;"></div>
+        <div class="oi-knob" style="bottom:86%;"></div>
+      </div>
+    </div>
+    <div class="outro-title">Flexible Volume</div>
+    <div class="outro-sub">Per-app &amp; per-tab audio control, built native for macOS.</div>
+    <div class="outro-pills">
+      <div class="outro-pill">Swift 6 &amp; SwiftUI</div>
+      <div class="outro-pill">Core Audio Process Taps</div>
+      <div class="outro-pill">0–200% Soft-Clipped Boost</div>
+      <div class="outro-pill">Chrome &amp; Firefox Bridge</div>
+    </div>
+  </div>
+
+  <!-- Animated macOS Cursor -->
+  <div id="click-ripple"></div>
+  <svg id="cursor" width="32" height="32" viewBox="0 0 28 28">
+    <path d="M4 2.5L4 23.5L9.8 18.2L13.8 25.5L17.2 23.7L13.2 16.4L20.5 16.1L4 2.5Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+
+  <div id="progress-bar"></div>
+</div>
+
+<script>
+const DURATION = 30.0;
+
+// Build 26 reactive waveform bars for each live audio monitor
+function initBars(containerId, color) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  for (let i = 0; i < 26; i++) {
+    const b = document.createElement("div");
+    b.className = "wave-bar";
+    b.style.background = color;
+    b.style.height = "8px";
+    el.appendChild(b);
+  }
+}
+initBars("wave-meet", "linear-gradient(180deg, #4ade80, #22c55e)");
+initBars("wave-yt", "linear-gradient(180deg, #f87171, #ef4444)");
+initBars("wave-spotify", "linear-gradient(180deg, #34d399, #10b981)");
+
+function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function invLerp(a, b, v) { return clamp((v - a) / (b - a), 0, 1); }
+function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+function easeInOutCubic(t) {
+  t = clamp(t, 0, 1);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function easeOutBack(t) {
+  t = clamp(t, 0, 1);
+  const c1 = 1.4, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+
+// Measure anchor coordinates dynamically after layout
+function getTrackPoint(trackId, normalized01) {
+  const r = document.getElementById(trackId).getBoundingClientRect();
+  return { x: r.left + r.width * normalized01, y: r.top + r.height * 0.5 };
+}
+function getCenter(elId) {
+  const r = document.getElementById(elId).getBoundingClientRect();
+  return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.5 };
+}
+
+function updateSlider(prefix, volume02, meter01) {
+  const pct = Math.round(volume02 * 100);
+  const norm = clamp(volume02 / 2.0, 0, 1) * 100;
+  const fill = document.getElementById(`fill-${prefix}`);
+  const thumb = document.getElementById(`thumb-${prefix}`);
+  const label = document.getElementById(`pct-${prefix}`);
+  const meter = document.getElementById(`meter-${prefix}`);
+
+  fill.style.width = `${norm}%`;
+  thumb.style.left = `${norm}%`;
+  label.textContent = `${pct}%`;
+
+  const isBoost = volume02 > 1.01;
+  fill.classList.toggle("boost", isBoost);
+  label.classList.toggle("boost", isBoost);
+  label.classList.toggle("changed", !isBoost && Math.abs(volume02 - 1.0) > 0.01);
+
+  if (meter) {
+    meter.style.width = `${clamp(meter01, 0, 1) * 100}%`;
+  }
+}
+
+function updateWaves(containerId, t, level02, seed, colorNormal, colorBoost) {
+  const bars = document.getElementById(containerId).children;
+  const amp = clamp(level02 / 1.4, 0.04, 1.0);
+  const boosted = level02 > 1.02;
+  for (let i = 0; i < bars.length; i++) {
+    const wave =
+      0.5 +
+      0.32 * Math.sin(t * 7.5 + i * 0.65 + seed) +
+      0.24 * Math.cos(t * 11.2 - i * 0.92 + seed * 1.7);
+    const envelope = 0.55 + 0.45 * Math.sin((i / (bars.length - 1)) * Math.PI);
+    const h = clamp(4 + wave * envelope * amp * 38, 4, 42);
+    bars[i].style.height = `${h.toFixed(1)}px`;
+    bars[i].style.background = boosted ? colorBoost : colorNormal;
+    bars[i].style.opacity = level02 < 0.25 ? "0.45" : "1";
+  }
+}
+
+// Compute cursor position & click ripple along timeline
+function computeCursor(t) {
+  const mbIcon = getCenter("mb-fv-icon");
+  const spStart = getTrackPoint("track-spotify", 0.50);
+  const spEnd = getTrackPoint("track-spotify", 0.14); // 28%
+  const ytStart = getTrackPoint("track-yt", 0.50);
+  const ytEnd = getTrackPoint("track-yt", 0.10); // 20%
+  const meetStart = getTrackPoint("track-meet", 0.50);
+  const meetBoost = getTrackPoint("track-meet", 0.70); // 140%
+  const meetFocusBtn = getCenter("btn-meet-focus");
+  const chromeRouteBtn = getCenter("btn-chrome-route");
+  const routeAirPods = { x: chromeRouteBtn.x - 75, y: chromeRouteBtn.y + 104 };
+
+  const keys = [
+    { t: 4.0,  x: 1300, y: 380, op: 0 },
+    { t: 4.6,  x: 1380, y: 240, op: 1 },
+    { t: 5.5,  x: mbIcon.x, y: mbIcon.y, op: 1 },
+    { t: 7.4,  x: mbIcon.x, y: mbIcon.y, op: 1 },
+    { t: 8.8,  x: spStart.x, y: spStart.y, op: 1 },
+    { t: 9.2,  x: spStart.x, y: spStart.y, op: 1 },
+    { t: 11.4, x: spEnd.x, y: spEnd.y, op: 1 },
+    { t: 12.6, x: spEnd.x, y: spEnd.y, op: 1 },
+    { t: 13.7, x: ytStart.x, y: ytStart.y, op: 1 },
+    { t: 14.0, x: ytStart.x, y: ytStart.y, op: 1 },
+    { t: 16.0, x: ytEnd.x, y: ytEnd.y, op: 1 },
+    { t: 16.7, x: meetStart.x, y: meetStart.y, op: 1 },
+    { t: 17.1, x: meetStart.x, y: meetStart.y, op: 1 },
+    { t: 19.0, x: meetBoost.x, y: meetBoost.y, op: 1 },
+    { t: 20.1, x: meetBoost.x, y: meetBoost.y, op: 1 },
+    { t: 21.1, x: meetFocusBtn.x, y: meetFocusBtn.y, op: 1 },
+    { t: 22.8, x: meetFocusBtn.x, y: meetFocusBtn.y, op: 1 },
+    { t: 23.6, x: chromeRouteBtn.x, y: chromeRouteBtn.y, op: 1 },
+    { t: 24.4, x: routeAirPods.x, y: routeAirPods.y, op: 1 },
+    { t: 25.5, x: routeAirPods.x, y: routeAirPods.y, op: 1 },
+    { t: 26.2, x: routeAirPods.x + 20, y: routeAirPods.y + 30, op: 0 }
+  ];
+
+  if (t <= keys[0].t) return keys[0];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i], b = keys[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const u = easeInOutCubic((t - a.t) / (b.t - a.t));
+      return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), op: lerp(a.op, b.op, u) };
+    }
+  }
+  return keys[keys.length - 1];
+}
+
+const CLICK_TIMES = [5.6, 21.25, 23.75, 24.65];
+
+window.renderFrame = function (t) {
+  document.getElementById("progress-bar").style.width = `${clamp(t / DURATION, 0, 1) * 100}%`;
+
+  // --- SCENE 1: Intro (0.0 -> 4.8) ---
+  const introEl = document.getElementById("intro-layer");
+  const introIn = easeOutCubic(invLerp(0.0, 0.9, t));
+  const introOut = 1 - easeInOutCubic(invLerp(4.0, 4.8, t));
+  const introOpacity = introIn * introOut;
+  introEl.style.opacity = introOpacity.toFixed(3);
+  introEl.style.transform = `translateY(${lerp(24, 0, introIn) - lerp(0, 28, 1 - introOut)}px) scale(${lerp(0.97, 1, introIn)})`;
+
+  // --- WORKSPACE (4.6 -> 26.3) ---
+  const wsEl = document.getElementById("workspace-layer");
+  const wsIn = easeOutCubic(invLerp(4.5, 5.2, t));
+  const wsOut = 1 - easeInOutCubic(invLerp(25.6, 26.4, t));
+  wsEl.style.opacity = (wsIn * wsOut).toFixed(3);
+
+  // Popover springs open on menu bar click at t = 5.6
+  const popOpen = easeOutBack(invLerp(5.6, 6.25, t));
+  const popEl = document.getElementById("popover-anchor");
+  popEl.style.opacity = clamp(invLerp(5.6, 5.95, t), 0, 1).toFixed(3);
+  popEl.style.transform = `translateY(${lerp(-18, 0, clamp(popOpen, 0, 1.15))}px) scale(${lerp(0.9, 1, clamp(popOpen, 0, 1.05))})`;
+
+  const mbIcon = document.getElementById("mb-fv-icon");
+  mbIcon.classList.toggle("active", t >= 5.6 && t < 26.0);
+  document.getElementById("mb-fv-dot").style.opacity = t >= 9.4 && t < 26.0 ? "1" : "0";
+
+  // --- DYNAMIC VOLUMES ACROSS STORY ---
+  // Spotify: 1.0 -> 0.28 (t 9.2..11.4), then Focus Mode ducks to 0.15 (t 21.3..21.85)
+  let spotifyVol = 1.0;
+  if (t >= 9.2) {
+    spotifyVol = lerp(1.0, 0.28, easeInOutCubic(invLerp(9.2, 11.4, t)));
+  }
+  if (t >= 21.25) {
+    spotifyVol = lerp(0.28, 0.15, easeInOutCubic(invLerp(21.25, 21.85, t)));
+  }
+
+  // YouTube tab: 1.0 -> 0.20 (t 14.0..16.0), then Focus Mode ducks to 0.15 (t 21.25..21.85)
+  let ytVol = 1.0;
+  if (t >= 14.0) {
+    ytVol = lerp(1.0, 0.20, easeInOutCubic(invLerp(14.0, 16.0, t)));
+  }
+  if (t >= 21.25) {
+    ytVol = lerp(0.20, 0.15, easeInOutCubic(invLerp(21.25, 21.85, t)));
+  }
+
+  // Google Meet tab: 1.0 -> 1.40 boost (t 17.1..19.0)
+  let meetVol = 1.0;
+  if (t >= 17.1) {
+    meetVol = lerp(1.0, 1.40, easeInOutCubic(invLerp(17.1, 19.0, t)));
+  }
+
+  const isFocus = t >= 21.25;
+  const routeMenuOpen = t >= 23.75 && t < 24.7;
+  const airPodsSelected = t >= 24.65;
+
+  // Update Sliders
+  const spMeter = (0.35 + 0.18 * Math.sin(t * 9.0)) * clamp(spotifyVol, 0.05, 1);
+  const chMeter = (0.42 + 0.20 * Math.cos(t * 7.2)) * clamp((meetVol + ytVol) * 0.4, 0.1, 0.9);
+  updateSlider("chrome", 1.0, chMeter);
+  updateSlider("meet", meetVol, 0);
+  updateSlider("yt", ytVol, 0);
+  updateSlider("spotify", spotifyVol, spMeter);
+
+  // Badges & Focus states
+  document.getElementById("tag-meet-boost").style.display = meetVol > 1.02 && !isFocus ? "inline-block" : "none";
+  document.getElementById("tag-meet-focus").style.display = isFocus ? "inline-block" : "none";
+  document.getElementById("card-meet").classList.toggle("focused", isFocus);
+  document.getElementById("btn-meet-focus").classList.toggle("active", isFocus);
+  document.getElementById("fv-exit-focus").style.opacity = isFocus ? "1" : "0";
+
+  // Output routing visual
+  const rm = document.getElementById("route-menu");
+  const rmAnim = routeMenuOpen ? easeOutCubic(invLerp(23.75, 24.0, t)) : 0;
+  rm.style.opacity = rmAnim.toFixed(3);
+  rm.style.transform = `scale(${lerp(0.92, 1.0, rmAnim)})`;
+
+  document.getElementById("chrome-route-label").style.display = airPodsSelected ? "block" : "none";
+  document.getElementById("btn-chrome-route").classList.toggle("routed", airPodsSelected);
+  document.getElementById("mon-meet-sub").textContent = airPodsSelected
+    ? "Chrome Tab · AirPods Pro"
+    : "Chrome Tab · MacBook Speakers";
+
+  // Left Monitor Highlights & Live Waveforms
+  document.getElementById("mon-meet").classList.toggle("highlighted", isFocus);
+  document.getElementById("mon-meet").classList.toggle("boosted", meetVol > 1.02 && !isFocus);
+  document.getElementById("mon-meet-pct").textContent = `${Math.round(meetVol * 100)}%`;
+  document.getElementById("mon-meet-pct").style.color = meetVol > 1.02 ? "#fb923c" : "#4ade80";
+
+  document.getElementById("mon-yt-pct").textContent = `${Math.round(ytVol * 100)}%`;
+  document.getElementById("mon-spotify-pct").textContent = `${Math.round(spotifyVol * 100)}%`;
+
+  updateWaves("wave-meet", t, meetVol, 0.3, "linear-gradient(180deg,#4ade80,#22c55e)", "linear-gradient(180deg,#fb923c,#f97316)");
+  updateWaves("wave-yt", t, ytVol, 2.1, "linear-gradient(180deg,#f87171,#ef4444)", "linear-gradient(180deg,#fb923c,#f97316)");
+  updateWaves("wave-spotify", t, spotifyVol, 4.4, "linear-gradient(180deg,#34d399,#10b981)", "linear-gradient(180deg,#fb923c,#f97316)");
+
+  // Dynamic Callout Card Copy per Step
+  const badge = document.getElementById("step-badge");
+  const title = document.getElementById("callout-title");
+  const desc = document.getElementById("callout-desc");
+  const calloutCard = document.getElementById("callout-card");
+
+  let stepData;
+  if (t < 8.5) {
+    stepData = {
+      b: "STEP 1 · MENU BAR MIXER",
+      t: "Every app & browser tab, live.",
+      d: "Click Flexible Volume in the menu bar — active apps and individual Chrome tabs appear automatically.",
+      start: 4.8
+    };
+  } else if (t < 13.4) {
+    stepData = {
+      b: "STEP 2 · PER-APP VOLUME",
+      t: "Lower Spotify to 28%.",
+      d: "Powered by macOS Core Audio Process Taps — zero virtual audio drivers, zero glitches.",
+      start: 8.5
+    };
+  } else if (t < 20.6) {
+    stepData = {
+      b: "STEP 3 · PER-TAB + 200% BOOST",
+      t: "Control YouTube & Meet separately.",
+      d: "Turn down YouTube to 20% and boost a quiet Google Meet tab to 140% with built-in soft-clipping.",
+      start: 13.4
+    };
+  } else if (t < 23.5) {
+    stepData = {
+      b: "STEP 4 · 1-CLICK FOCUS MODE",
+      t: "Focus your call instantly.",
+      d: "One click on Google Meet automatically ducks YouTube, Spotify, and every other app down to 15%.",
+      start: 20.6
+    };
+  } else {
+    stepData = {
+      b: "STEP 5 · PER-APP OUTPUT ROUTING",
+      t: "Route Chrome to AirPods.",
+      d: "Send meetings to your AirPods while music stays on your speakers — all from one popover.",
+      start: 23.5
+    };
+  }
+
+  badge.textContent = stepData.b;
+  title.textContent = stepData.t;
+  desc.textContent = stepData.d;
+  const stepAnim = easeOutCubic(invLerp(stepData.start, stepData.start + 0.45, t));
+  calloutCard.style.transform = `translateY(${lerp(12, 0, stepAnim)}px)`;
+  calloutCard.style.opacity = lerp(0.55, 1.0, stepAnim).toFixed(3);
+
+  // Cursor & Click Ripple
+  const cur = computeCursor(t);
+  const cursorEl = document.getElementById("cursor");
+  cursorEl.style.opacity = cur.op.toFixed(3);
+  cursorEl.style.transform = `translate(${cur.x - 4}px, ${cur.y - 3}px)`;
+
+  const rippleEl = document.getElementById("click-ripple");
+  let rippleActive = false;
+  for (const ct of CLICK_TIMES) {
+    if (t >= ct && t <= ct + 0.45) {
+      const u = (t - ct) / 0.45;
+      rippleEl.style.left = `${cur.x}px`;
+      rippleEl.style.top = `${cur.y}px`;
+      rippleEl.style.opacity = (1 - u).toFixed(3);
+      rippleEl.style.transform = `translate(-50%, -50%) scale(${lerp(0.25, 1.55, easeOutCubic(u))})`;
+      rippleActive = true;
+      break;
+    }
+  }
+  if (!rippleActive) rippleEl.style.opacity = "0";
+
+  // --- SCENE 6: OUTRO (26.2 -> 30.0) ---
+  const outroEl = document.getElementById("outro-layer");
+  const outroIn = easeOutCubic(invLerp(26.1, 27.1, t));
+  outroEl.style.opacity = outroIn.toFixed(3);
+  outroEl.style.transform = `scale(${lerp(0.94, 1.0, outroIn)}) translateY(${lerp(20, 0, outroIn)}px)`;
+};
+
+// Default frame for quick browser preview
+window.renderFrame(18.8);
+</script>
+</body>
+</html>

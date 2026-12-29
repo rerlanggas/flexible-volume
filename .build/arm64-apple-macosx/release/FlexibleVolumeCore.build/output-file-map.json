@@ -1,0 +1,61 @@
+{
+  "": {
+    "dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/FlexibleVolumeCore.d",
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/FlexibleVolumeCore.o",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/primary.swiftdeps"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppAudioTap.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppSettingsStore.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AudioModels.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserBridgeServer.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserTabModels.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/CoreAudioHAL.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/MixerController.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/ProcessAppResolver.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/TapDSP.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP.dia"
+  }
+}

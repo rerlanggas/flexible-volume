@@ -1,0 +1,1040 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.xctest/Contents/MacOS/FlexibleVolumePackageTests",
+      "packagePath" : "/Users/aleph/rian/codes/REA/Flexible Volume",
+      "productName" : "FlexibleVolumePackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.FlexibleVolume-arm64-apple-macosx-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/sources",
+      "importPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Components/VolumeSlider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/FlexibleVolumeApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/AppVolumeRow.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/BrowserTabVolumeRow.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/MixerContentView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumeCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "FlexibleVolume",
+      "moduleOutputPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolume.swiftmodule",
+      "objects" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/VolumeSlider.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolumeApp.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/AppVolumeRow.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/BrowserTabVolumeRow.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/MixerContentView.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "11",
+        "-serialize-diagnostics",
+        "-O",
+        "-j11",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "FlexibleVolume_main",
+        "-swift-version",
+        "6",
+        "-default-isolation",
+        "MainActor",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "flexible_volume"
+      ],
+      "outputFileMapPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/VolumeSlider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolumeApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/AppVolumeRow.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/BrowserTabVolumeRow.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/MixerContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolume.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Components/VolumeSlider.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/FlexibleVolumeApp.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/AppVolumeRow.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/BrowserTabVolumeRow.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/MixerContentView.swift"
+      ],
+      "tempsPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.FlexibleVolumeCore-arm64-apple-macosx-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/sources",
+      "importPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppAudioTap.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppSettingsStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AudioModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserBridgeServer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserTabModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/CoreAudioHAL.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/MixerController.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/ProcessAppResolver.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/TapDSP.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "FlexibleVolumeCore",
+      "moduleOutputPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumeCore.swiftmodule",
+      "objects" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver.swift.o",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "11",
+        "-serialize-diagnostics",
+        "-O",
+        "-j11",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/include/FlexibleVolumeCore-Swift.h",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "flexible_volume"
+      ],
+      "outputFileMapPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumeCore.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppAudioTap.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppSettingsStore.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AudioModels.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserBridgeServer.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserTabModels.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/CoreAudioHAL.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/MixerController.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/ProcessAppResolver.swift",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/TapDSP.swift"
+      ],
+      "tempsPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.FlexibleVolumePackageTests-arm64-apple-macosx-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/sources",
+      "importPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumeTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "FlexibleVolumePackageTests",
+      "moduleOutputPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumePackageTests.swiftmodule",
+      "objects" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "11",
+        "-serialize-diagnostics",
+        "-O",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j11",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/include/FlexibleVolumePackageTests-Swift.h",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "flexible_volume"
+      ],
+      "outputFileMapPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumePackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build",
+      "wholeModuleOptimization" : true
+    },
+    "C.FlexibleVolumeTests-arm64-apple-macosx-release.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/sources",
+      "importPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Tests/FlexibleVolumeTests/FlexibleVolumeCoreTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumeCore.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "FlexibleVolumeTests",
+      "moduleOutputPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumeTests.swiftmodule",
+      "objects" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/FlexibleVolumeCoreTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-whole-module-optimization",
+        "-num-threads",
+        "11",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/index/store",
+        "-O",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j11",
+        "-DSWIFT_PACKAGE",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "flexible_volume"
+      ],
+      "outputFileMapPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/FlexibleVolumeCoreTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules/FlexibleVolumeTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/aleph/rian/codes/REA/Flexible Volume/Tests/FlexibleVolumeTests/FlexibleVolumeCoreTests.swift"
+      ],
+      "tempsPath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "FlexibleVolume" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "FlexibleVolume",
+      "-package-name",
+      "flexible_volume",
+      "-c",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Components/VolumeSlider.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/FlexibleVolumeApp.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/AppVolumeRow.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/BrowserTabVolumeRow.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/MixerContentView.swift",
+      "-I",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "11",
+      "-serialize-diagnostics",
+      "-O",
+      "-j11",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "FlexibleVolume_main",
+      "-swift-version",
+      "6",
+      "-default-isolation",
+      "MainActor",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "flexible_volume",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "FlexibleVolumeCore" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "FlexibleVolumeCore",
+      "-package-name",
+      "flexible_volume",
+      "-c",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppAudioTap.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppSettingsStore.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AudioModels.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserBridgeServer.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserTabModels.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/CoreAudioHAL.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/MixerController.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/ProcessAppResolver.swift",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/TapDSP.swift",
+      "-I",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "11",
+      "-serialize-diagnostics",
+      "-O",
+      "-j11",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/include/FlexibleVolumeCore-Swift.h",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "flexible_volume",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "FlexibleVolumePackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "FlexibleVolumePackageTests",
+      "-package-name",
+      "flexible_volume",
+      "-c",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.derived/runner.swift",
+      "-I",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "11",
+      "-serialize-diagnostics",
+      "-O",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j11",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/include/FlexibleVolumePackageTests-Swift.h",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "flexible_volume",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "FlexibleVolumeTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "FlexibleVolumeTests",
+      "-package-name",
+      "flexible_volume",
+      "-c",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/Tests/FlexibleVolumeTests/FlexibleVolumeCoreTests.swift",
+      "-I",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-whole-module-optimization",
+      "-num-threads",
+      "11",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/index/store",
+      "-O",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j11",
+      "-DSWIFT_PACKAGE",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "flexible_volume",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "FlexibleVolume" : [
+      "FlexibleVolumeCore"
+    ],
+    "FlexibleVolumeCore" : [
+
+    ],
+    "FlexibleVolumePackageTests" : [
+      "FlexibleVolumeTests",
+      "FlexibleVolumeCore"
+    ],
+    "FlexibleVolumeTests" : [
+      "FlexibleVolumeCore"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Components/VolumeSlider.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/FlexibleVolumeApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/AppVolumeRow.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/BrowserTabVolumeRow.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/MixerContentView.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/sources"
+    },
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/AppVolumeRow.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/BrowserTabVolumeRow.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolumeApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/MixerContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/VolumeSlider.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.product/Objects.LinkFileList"
+    },
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppAudioTap.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AppSettingsStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/AudioModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserBridgeServer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/BrowserTabModels.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/CoreAudioHAL.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/MixerController.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/ProcessAppResolver.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolumeCore/TapDSP.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/sources"
+    },
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/sources"
+    },
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppAudioTap.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AppSettingsStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/AudioModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserBridgeServer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/BrowserTabModels.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/CoreAudioHAL.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/MixerController.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/ProcessAppResolver.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeCore.build/TapDSP.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/FlexibleVolumeCoreTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumePackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/aleph/rian/codes/REA/Flexible Volume/Tests/FlexibleVolumeTests/FlexibleVolumeCoreTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolumeTests.build/sources"
+    },
+    "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

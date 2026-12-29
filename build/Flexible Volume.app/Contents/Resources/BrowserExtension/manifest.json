@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Flexible Volume — Browser Tab Bridge",
+  "version": "1.0.0",
+  "description": "Control volume independently for each browser tab (YouTube, Google Meet, Spotify Web, and more) directly from Flexible Volume on macOS.",
+  "permissions": [
+    "tabs",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Flexible Volume",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["page-audio-hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["bridge-content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    }
+  ]
+}

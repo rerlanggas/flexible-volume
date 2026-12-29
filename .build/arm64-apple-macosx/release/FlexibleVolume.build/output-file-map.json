@@ -1,0 +1,37 @@
+{
+  "": {
+    "dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolume.d",
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolume.o",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/primary.swiftdeps"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Components/VolumeSlider.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/VolumeSlider.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/VolumeSlider~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/VolumeSlider.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/VolumeSlider.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/FlexibleVolumeApp.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolumeApp.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolumeApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolumeApp.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/FlexibleVolumeApp.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/AppVolumeRow.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/AppVolumeRow.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/AppVolumeRow~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/AppVolumeRow.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/AppVolumeRow.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/BrowserTabVolumeRow.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/BrowserTabVolumeRow.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/BrowserTabVolumeRow~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/BrowserTabVolumeRow.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/BrowserTabVolumeRow.dia"
+  },
+  "/Users/aleph/rian/codes/REA/Flexible Volume/Sources/FlexibleVolume/Views/MixerContentView.swift": {
+    "object": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/MixerContentView.swift.o",
+    "swiftmodule": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/MixerContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/MixerContentView.swiftdeps",
+    "diagnostics": "/Users/aleph/rian/codes/REA/Flexible Volume/.build/arm64-apple-macosx/release/FlexibleVolume.build/MixerContentView.dia"
+  }
+}

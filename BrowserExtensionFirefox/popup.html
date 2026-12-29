@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Flexible Volume</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+    body {
+      width: 310px;
+      margin: 0;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .badge.ok {
+      background: rgba(52, 199, 89, 0.18);
+      color: #28a745;
+    }
+    .badge.wait {
+      background: rgba(255, 149, 0, 0.18);
+      color: #d97706;
+    }
+    .tab-row {
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(127, 127, 127, 0.09);
+      margin-bottom: 7px;
+    }
+    .tab-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .tab-title {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #0a84ff;
+    }
+    .pct {
+      width: 36px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .empty {
+      text-align: center;
+      opacity: 0.65;
+      padding: 16px 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">Flexible Volume</span>
+    <span id="status" class="badge wait">Connecting...</span>
+  </div>
+  <div id="list"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
